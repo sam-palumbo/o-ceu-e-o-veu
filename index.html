@@ -927,7 +927,7 @@ function frame(t){
   const ang = 15 * Math.sin(t * 4.6) + 4;
   wings.forEach(w => w.setAttribute('transform', `rotate(${ang.toFixed(2)})`));
   rings.forEach((e, i) => {
-    const f = (t * .26 + i / 3) % 1;
+    const f = ((t * .26 + i / 3) % 1 + 1) % 1;   /* t can be negative in the first frames */
     e.setAttribute('rx', 30 + 520 * f); e.setAttribute('ry', 4 + 52 * f);
     e.setAttribute('opacity', S.land * (1 - f) * .55);
   });
